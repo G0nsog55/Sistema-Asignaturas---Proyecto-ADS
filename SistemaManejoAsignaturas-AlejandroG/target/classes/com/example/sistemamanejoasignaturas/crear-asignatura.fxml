@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="570.0" prefWidth="1130.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.sistemamanejoasignaturas.Controladores.ControladoresAcademicos.ControladorCrearAsignatura">
+   <children>
+      <VBox layoutY="46.0" prefHeight="188.0" prefWidth="433.0">
+         <children>
+            <HBox prefHeight="0.0" prefWidth="650.0">
+               <children>
+                  <Label text="Nombre: ">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="15.0" />
+                     </padding>
+                  </Label>
+                  <TextField fx:id="tfNombreAsignatura" prefHeight="40.0" prefWidth="280.0">
+                     <HBox.margin>
+                        <Insets bottom="10.0" top="10.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+            </HBox>
+            <HBox prefHeight="42.0" prefWidth="637.0">
+               <children>
+                  <Label text="Codigo:">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="15.0" />
+                     </padding>
+                  </Label>
+                  <TextField fx:id="tfCodigoAsignatura" prefHeight="40.0" prefWidth="280.0">
+                     <HBox.margin>
+                        <Insets bottom="10.0" top="10.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+            </HBox>
+            <HBox prefHeight="42.0" prefWidth="637.0">
+               <children>
+                  <Label text="Departamento: ">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="15.0" />
+                     </padding>
+                  </Label>
+                  <TextField fx:id="tfDepartamento" prefHeight="40.0" prefWidth="280.0">
+                     <HBox.margin>
+                        <Insets bottom="10.0" top="10.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+            </HBox>
+            <HBox prefHeight="42.0" prefWidth="637.0">
+               <children>
+                  <Label text="Creditos:">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="15.0" />
+                     </padding>
+                  </Label>
+                  <TextField fx:id="tfCreditos" prefHeight="40.0" prefWidth="280.0">
+                     <HBox.margin>
+                        <Insets bottom="10.0" top="10.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+            </HBox>
+            <HBox prefHeight="42.0" prefWidth="637.0">
+               <children>
+                  <Label text="Requisito Ingles:">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="15.0" />
+                     </padding>
+                  </Label>
+                  <ComboBox fx:id="cbRequisitoIngles" onShowing="#listarOpcionesIngles" prefHeight="40.0" prefWidth="280.0">
+                     <HBox.margin>
+                        <Insets bottom="10.0" top="10.0" />
+                     </HBox.margin>
+                  </ComboBox>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      <VBox layoutX="37.0" layoutY="342.0" prefHeight="164.0" prefWidth="360.0">
+         <children>
+            <TableView fx:id="tableRequisitos" minHeight="0.0" minWidth="0.0" prefHeight="85.0" prefWidth="300.0">
+              <columns>
+                <TableColumn fx:id="colPrerrequisitos" prefWidth="183.0" text="Prerrequisitos" />
+                <TableColumn fx:id="colCorrequisitos" prefWidth="176.0" text="Correquisitos" />
+              </columns>
+               <VBox.margin>
+                  <Insets bottom="10.0" top="10.0" />
+               </VBox.margin>
+            </TableView>
+            <HBox prefHeight="55.0" prefWidth="650.0">
+               <children>
+                  <Button fx:id="btnAnadirPrerrequisito" alignment="TOP_CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onActionAnadirPrerrequisito" text="Añadir Prerrequisito">
+                     <HBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </HBox.margin>
+                  </Button>
+                  <Button fx:id="btnAnadirCorrequisito" mnemonicParsing="false" onAction="#onActionAnadirCorrequisito" text="Añadir Correquisito">
+                     <HBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </HBox.margin>
+                  </Button>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      <VBox layoutX="443.0" layoutY="50.0" prefHeight="194.0" prefWidth="454.0">
+         <children>
+            <Label text="Profesores:">
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </Label>
+            <TableView fx:id="tableProfesores" minHeight="0.0" minWidth="0.0" prefHeight="85.0" prefWidth="300.0">
+               <columns>
+                  <TableColumn fx:id="colNombreProfe" prefWidth="161.0" text="Nombre" />
+                  <TableColumn fx:id="colEmail" prefWidth="167.0" text="Email" />
+                  <TableColumn fx:id="colCodigoProfe" prefWidth="125.0" text="Codigo" />
+               </columns>
+            </TableView>
+            <HBox prefHeight="42.0" prefWidth="637.0">
+               <children>
+                  <Label text="Nombre: ">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="15.0" />
+                     </padding>
+                  </Label>
+                  <TextField fx:id="tfNombreProfesor" prefHeight="40.0" prefWidth="250.0">
+                     <HBox.margin>
+                        <Insets bottom="10.0" top="10.0" />
+                     </HBox.margin>
+                  </TextField>
+                  <Button fx:id="btnAnadirProfe" mnemonicParsing="false" onAction="#onActionAnadirProfe" text="Añadir">
+                     <HBox.margin>
+                        <Insets bottom="10.0" left="20.0" top="10.0" />
+                     </HBox.margin>
+                  </Button>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      <VBox layoutX="443.0" layoutY="266.0" prefHeight="200.0" prefWidth="685.0">
+         <children>
+            <Label text="Clases:">
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </Label>
+            <TableView fx:id="tableClases" minHeight="0.0" minWidth="0.0" prefHeight="85.0" prefWidth="500.0">
+               <columns>
+                  <TableColumn fx:id="colCodigoClase" prefWidth="69.0" text="Codigo" />
+                  <TableColumn fx:id="colDias" prefWidth="139.0" text="Dias" />
+                  <TableColumn fx:id="colHorario" prefWidth="149.0" text="Horario" />
+                  <TableColumn fx:id="colCupoMax" prefWidth="71.0" text="Cupo Max" />
+                  <TableColumn fx:id="colSemestre" prefWidth="140.0" text="Semestre" />
+                  <TableColumn fx:id="colSalon" prefWidth="119.0" text="Salon" />
+               </columns>
+            </TableView>
+            <HBox prefHeight="42.0" prefWidth="637.0">
+               <children>
+                  <Button fx:id="btnAnadirClase" alignment="TOP_CENTER" contentDisplay="TOP" mnemonicParsing="false" onAction="#onActionAnadirClase" text="Añadir Clase">
+                     <HBox.margin>
+                        <Insets bottom="10.0" left="320.0" top="10.0" />
+                     </HBox.margin>
+                  </Button>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      <HBox layoutX="229.0" layoutY="512.0" prefHeight="55.0" prefWidth="650.0">
+         <children>
+            <Button fx:id="btnCancelar" alignment="TOP_CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onActionCancelar" text="Cancelar">
+               <HBox.margin>
+                  <Insets bottom="10.0" left="100.0" right="20.0" top="10.0" />
+               </HBox.margin>
+            </Button>
+            <Button fx:id="btnLimpiar" mnemonicParsing="false" onAction="#onActionLimpiar" text="Limpiar">
+               <HBox.margin>
+                  <Insets bottom="10.0" left="60.0" right="20.0" top="10.0" />
+               </HBox.margin>
+            </Button>
+            <Button fx:id="btnCrearAsignatura" alignment="TOP_CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onActionCrearAsignatura" text="CrearAsignatura">
+               <HBox.margin>
+                  <Insets bottom="10.0" left="60.0" right="70.0" top="10.0" />
+               </HBox.margin>
+            </Button>
+         </children>
+      </HBox>
+      <Separator layoutY="510.0" prefHeight="10.0" prefWidth="1130.0" />
+      <Separator layoutY="333.0" prefHeight="17.0" prefWidth="433.0" />
+      <Separator layoutX="433.0" layoutY="256.0" prefHeight="10.0" prefWidth="698.0" />
+      <Separator focusTraversable="false" layoutX="430.0" layoutY="43.0" orientation="VERTICAL" prefHeight="469.0" prefWidth="7.0">
+         <cursor>
+            <Cursor fx:constant="NONE" />
+         </cursor>
+      </Separator>
+      <Label alignment="TOP_CENTER" contentDisplay="CENTER" layoutX="241.0" layoutY="8.0" prefHeight="27.0" prefWidth="653.0" text="Crear Asignatura">
+         <font>
+            <Font size="26.0" />
+         </font>
+      </Label>
+      <Separator layoutX="1.0" layoutY="41.0" prefHeight="17.0" prefWidth="1130.0" />
+   </children>
+</AnchorPane>
